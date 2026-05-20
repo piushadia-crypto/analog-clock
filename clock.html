@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>CLOCK</title>
+    <style>
+      #clockContainer {
+        position: relative;
+        background: url("clock.png") no-repeat;
+        height: 500px;
+        width: 500px;
+        margin: auto;
+        background-size: 100%;
+      }
+      #hour,
+      #minute,
+      #second {
+        position: absolute;
+        transform-origin: bottom;
+      }
+      #hour {
+        background-color: black;
+        height: 17%;
+        width: 1.2%;
+        border-radius: 10px;
+        top: 33%;
+        left: 49.5%;
+      }
+      #minute {
+        background-color: black;
+        height: 22%;
+        width: 1%;
+        border-radius: 10px;
+        top: 28%;
+        left: 49.5%;
+      }
+
+      #second {
+        background-color: brown;
+        height: 29%;
+        width: 0.8%;
+        border-radius: 10px;
+        top: 21.25%;
+        left: 49.6%;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div id="clockContainer">
+      <div id="hour"></div>
+      <div id="minute"></div>
+      <div id="second"></div>
+    </div>
+    <script>
+      setInterval(() => {
+        let d = new Date();
+        let hourTime = d.getHours();
+        let minuteTime = d.getMinutes();
+        let secondTime = d.getSeconds();
+        let hourRotation = 30 * hourTime + minuteTime / 2;
+        let minuteRotation = 6 * minuteTime;
+        let secondRotation = 6 * secondTime;
+
+        const hourhand = document.getElementById("hour");
+        const minutehand = document.getElementById("minute");
+        const secondhand = document.getElementById("second");
+        hourhand.style.transform = `rotate(${hourRotation}deg)`;
+        minutehand.style.transform = `rotate(${minuteRotation}deg)`;
+        secondhand.style.transform = `rotate(${secondRotation}deg)`;
+      }, 1000);
+    </script>
+  </body>
+</html>
